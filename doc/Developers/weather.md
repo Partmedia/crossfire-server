@@ -101,6 +101,52 @@ humidmap and restart the server to regenerate them.  If you feel some
 part of the weather has gone out of control, you can delete the maps at
 any time, and they will be regenerated at startup.
 
+On the first launch with weather enabled, none of these files exist yet,
+so the server log will show a series of [EE] errors, each followed by an
+[II] line saying that map is being initialized.  For example:
+
+    [II] Initializing modules, stage 1
+    [EE] Cannot open .../var/crossfire/pressuremap for reading
+    [II] Initializing pressure maps...
+    [EE] Cannot open .../var/crossfire/winddirmap for reading: No such file or directory
+    [II] Initializing wind direction and speed maps...
+    [EE] Cannot open .../var/crossfire/gulfstreammap for reading: No such file or directory
+    [II] Initializing gulf stream maps...
+    [EE] Cannot open .../var/crossfire/humidmap for reading: No such file or directory
+    [II] Initializing humidity and elevation maps...
+    [EE] Cannot open .../var/crossfire/temperaturemap for reading: No such file or directory
+    [II] Initializing temperature map.
+    [EE] Cannot open .../var/crossfire/rainfallmap for reading: No such file or directory
+    [II] Initializing rainfall map...
+    [EE] Can't open .../var/crossfire/wmapcurpos: No such file or directory.
+
+This is expected, and no action is needed.  Each weather map is read from
+the var directory if present, and generated from scratch if not; the
+missing file is logged at error level even though it is normal on a
+first run.  Notes:
+
+- There is a pause after "Initializing humidity and elevation maps..."
+  while the server reads the world map tiles.  This is the slow step;
+  let it finish.
+- The wmapcurpos line has no matching "Initializing" line.  When it is
+  missing, the weather starts processing from the first world map tile,
+  and the file is written after the first tile is processed (one game
+  hour later).
+
+To confirm everything was written, restart the server after it has run
+for a while.  None of the "Cannot open ... for reading" lines should
+appear on the second launch, and the map files should be present in the
+var directory.  Errors that do need attention:
+
+- "Cannot open ... for writing": the server cannot write to the var
+  directory.  Check the ownership and permissions for the user that runs
+  the server.
+- "... data is corrupted and cannot be loaded": a map file is damaged.
+  Delete it (and humidmap, if it is one of the humidity, elevation,
+  water or forestry maps) and restart to regenerate it.
+- The same "Cannot open ... for reading" errors on every launch: the
+  maps are not being saved; see the write error above.
+
 As the game runs, it will slowly process the worldmap, adding weather.
 For a newly started server, this can lead to blockiness in the weather.
 It is advised that you set the fastclock setting to 1, and run the game
