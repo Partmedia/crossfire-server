@@ -456,6 +456,8 @@ static void quest_display(player *pl, quest_player *pq, int showall, const char*
     quest_definition *quest;
     const char *restart;
     int completed_count = 0, restart_count = 0, total_count = 0, current_count = 0;
+    /* completed quests that are not subquests */
+    int completed_top_count = 0;
 
     state = pq->quests;
     while (state) {
@@ -470,6 +472,8 @@ static void quest_display(player *pl, quest_player *pq, int showall, const char*
             } else if (state->is_complete) {
                 completed_count++;
             }
+            if (quest->parent == NULL && (state->state == QC_CAN_RESTART || state->is_complete))
+                completed_top_count++;
         }
         state = state->next;
     }
@@ -481,7 +485,9 @@ static void quest_display(player *pl, quest_player *pq, int showall, const char*
             else
                 draw_ext_info_format(NDI_UNIQUE, 0, pl->ob, MSG_TYPE_COMMAND, MSG_TYPE_COMMAND_QUESTS,
                         "%s completed %d quests", name, completed_count);
-            current_count = completed_count;
+            /* Number the started quests as get_quest_by_number() does,
+             * which skips subquests. */
+            current_count = completed_top_count;
         } else {
             draw_ext_info_format(NDI_UNIQUE, 0, pl->ob, MSG_TYPE_COMMAND, MSG_TYPE_COMMAND_QUESTS,
                     "%s completed the following quests:", name);
