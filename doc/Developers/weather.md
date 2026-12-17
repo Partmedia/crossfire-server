@@ -1,9 +1,11 @@
 # Weather {#system_weather}
 
-Note: weather was removed in trunk.
+Weather is implemented as a built-in server module, `weather`, in
+`server/modules/cfweather.cpp`.  It is disabled by default.
 
-This file is for historical purposes only.
-
+Note: older versions of this file said weather had been removed and kept
+this document for historical purposes only.  That is no longer the case;
+the sections below describe the current module.
 
 
 
@@ -12,45 +14,110 @@ Guide to basic crossfire weather system:
 
 1) As a DM, how do I turn on the weather?
 
-In your settings file, there are a few settings that affect weather.  To
-turn on weather, you must turn on the worldmap* settings.  Simply
-uncomment them, and leave them as the defaults.  Second, you want to set
-dynamiclevel to something you are happy with:
+Weather is controlled in three places: a command line switch, the
+wsettings file, and the worldmap* values in the main settings file.
+
+a) Enable the module.
+
+The weather module is off by default.  Start the server with:
+
+    crossfire-server -enable-module weather
+
+You can confirm the state of all built-in modules with:
+
+    crossfire-server -list-modules
+
+There is no settings file option for this; it must be given on the
+command line (or in whatever script launches your server).
+
+b) Set dynamiclevel in wsettings.
+
+The weather settings live in their own file, wsettings, in the server
+config directory (lib/config/wsettings in the source tree).  Keeping them
+separate means a disabled weather module adds little or no overhead.  The
+file contains:
+
+    worldmaptilesizex 50
+    worldmaptilesizey 50
+    dynamiclevel 2
+
+worldmaptilesizex and worldmaptilesizey must match the dimensions of a
+single world map tile, or undefined behavior occurs.  If wsettings is
+missing, the module logs a warning and uses its built-in defaults
+(50, 50, dynamiclevel 1).
 
 Dynamiclevel:
 
-0) No weather.
-1) Weather happens, players are affected, but there are no visual cues.
-2) Weather creates visual effects on the map, like puddles, rain, fog, etc.
-3) Weather creates items on the map, like herbs, flowers, apples in
-trees, etc.  Possibly trees defoliate in the winter, etc.
+0) No weather.  The module logs that weather is not being loaded and
+does nothing else.
+1) Weather is computed, but there are no visual cues on the map.
+2) Weather creates visual effects on the map, like puddles, rain, snow,
+etc.
+3) Weather also grows items on the map, like herbs, flowers, mushrooms,
+and crops.
 4) Rivers and lakes will appear as a product of rainfall, snowmelt.
+(NOT IMPLEMENTED: there is currently no code for this level, so it
+behaves the same as level 3.)
 5) The map will be entirely dynamic.  Trees and deserts will appear
 depending on the weather conditions in those areas.
 
-When you first start the weather system, it will generate all the basic
-maps for the weather.  These maps are located in your var directory.
-Each map will contain data for the world on things like elevation,
-humidity, sky conditions, temperature, etc.  The initial generation of
-the elevation, water and humidity maps takes about 30 minutes on a fast
-machine.  You will only have to suffer through this once, unless you
-delete one of those maps.  If you delete one, it is advised to delete all
-three of those, as they are generated in one pass.  If you feel some part
-of the weather has gone out of control, you can delete the maps at any
-time, and regenerate them at startup.
+c) Check the worldmap values in settings.
 
-As the game sits idle, it will slowly process the worldmap, adding
-weather.  For a newly started server, this can lead to blockiness in the
-weather.  It is advised that you set the fastclock setting to 1, and run
-the game for an hour or two (without players), to let the weather smooth
-out.  As it runs, it will depost overlay maps of the world in
-var/maps/world.  When you have 900 of these, it has made one pass.  It's
-not advised to run the game in fastclock mode normally.
+The main settings file must define the world map layout.  The defaults
+are for the standard big worldmap:
 
-If you want to see the weather visually, compile the "maps" program in
-the utils directory.  (gcc -o maps maps.c).  Go to your var directory,
-and run it there.  It will process your *map files, and generate ppm's
-you can look at, to see the weather formations.
+    worldmapstartx 100
+    worldmapstarty 100
+    worldmaptilesx 30
+    worldmaptilesy 30
+
+If any of these values (or the tile sizes in wsettings) is less than 1,
+the module silently skips initialization.
+
+d) Make sure the weather data files are installed.
+
+The module reads these files from the config directory.  They are
+installed with the rest of lib/config:
+
+    treedefs      tree density of wooded tiles (affects humidity)
+    waterdefs     water density of water tiles
+    wavoiddefs    archetypes that block adding weather effects to a space
+    gavoiddefs    archetypes that block adding growth to a space
+    wreplacedefs  weather replacement effects (e.g. snow over grass)
+    wevapdefs     replacements used when puddles evaporate
+    wmeltdefs     replacements used when snow melts
+
+When you first start the weather system, it will generate the basic
+maps for the weather.  These maps are located in your var (localdir)
+directory: humidmap, elevmap, watermap, treemap, pressuremap, winddirmap,
+windspeedmap, gulfstreammap, temperaturemap and rainfallmap.  The current
+processing position is stored in wmapcurpos.
+
+The humidity, elevation, water and forestry maps are generated together
+in one pass, and only when humidmap is missing.  The initial generation
+can take a long time.  You will only have to suffer through this once,
+unless you delete humidmap.  If you change treedefs or waterdefs, delete
+humidmap and restart the server to regenerate them.  If you feel some
+part of the weather has gone out of control, you can delete the maps at
+any time, and they will be regenerated at startup.
+
+As the game runs, it will slowly process the worldmap, adding weather.
+For a newly started server, this can lead to blockiness in the weather.
+It is advised that you set the fastclock setting to 1, and run the game
+for an hour or two (without players), to let the weather smooth out.  As
+it runs, it will deposit overlay maps of the world in var/maps/world.
+When there is one overlay per world map tile (900 with the default 30x30
+layout), it has made one pass.  It's not advised to run the game in
+fastclock mode normally.
+
+Players can use the weather command to see the conditions where they
+stand on the world map.  A DM using the same command gets the raw
+weathermap values (temperature, humidity, pressure, wind, etc.).
+
+If you want to see the weather visually, the server periodically writes
+weather.ppm to your var directory.  The utils/test_weather program
+(built with the server) can also simulate a number of ticks and write a
+numbered ppm for each one.
 
 
 2) How does the weather work?
@@ -73,7 +140,7 @@ windspeed.  The equator moves up and down the map, as the seasons change,
 to simulate a reverse season for north and south hemispheres.
 
 Once the game has all of these values, it compares them against
-eachother, and computes the sky conditions for the current WM.  After
+each other, and computes the sky conditions for the current WM.  After
 computing the sky conditions, the game then performs the actual changes
 (if any) to the maps.
 
@@ -83,10 +150,17 @@ moving across the world.
 
 3) I want to make a special snow to cover "some arch".
 
-Look at the table at the beginning of weather.c.  Add your special snow,
-and the name of the arch to that table.  Also, add your snowtype to the
-avoidance table, to allow it to melt, and avoid the game double-stacking
-the snow on your square.
+Snow and other weather replacements are now defined in config files
+rather than in the code.  Add a line to wreplacedefs naming the arch (or
+object) to find and the snow arch to place over it.  Also, add your
+snow arch to wavoiddefs (with the weather effect flag set to 1), to
+allow it to melt, and to avoid the game double-stacking the snow on
+your square.  If your snow needs special melting behavior, add it to
+wmeltdefs; otherwise melting snow becomes rain5_weather.
+
+The tables for growing herbs and changing terrain (weather_grow and
+weather_tile) are still hardcoded near the top of
+server/modules/cfweather.cpp.
 
 4) Can we make spells to affect weather?
 
@@ -101,11 +175,11 @@ special code.  For example, if you were to crank the pressure of a WM
 square up really high, and put the humidity of that square at 100%, over
 a few game hours, that square would essentially become the eye of a
 storm, as the wind would pick up moving outwards from it, spreading the
-humidity.  Eventually, the game will flatten it out on it's own, but
+humidity.  Eventually, the game will flatten it out on its own, but
 there will be a lingering effect for many hours to come.  Feel free to
 experiment with such things.
 
-Things that are recaulculated:
+Things that are recalculated:
 temperature
 sky conditions
 
@@ -117,4 +191,17 @@ wind
 I advise that you do not mess with the elevation or water maps, as those
 are not recalculated over time.  If you change the water % of a WM
 square, and don't put it back, it will stay that way until the DM deletes
-the watermap and regenerates.
+the humidmap and regenerates.
+
+5) I configured with --with-weather, but there is no weather on my
+server.  Is there a build option?
+
+configure.ac has no `--with-weather` option (nor `--with-rhg` or
+`--with-check`; tests are controlled by `--disable-check`).  Autoconf
+ignores unknown options and only prints a warning at the end, so that
+flag does nothing.  You don't need a build flag: the weather module
+(`server/modules/cfweather.cpp`) is always compiled in but disabled by
+default.  Enable it at run time with
+`crossfire-server -enable-module weather`, and set `dynamiclevel` to 2 or
+higher in `wsettings` to see effects on the map.  `server/weather.cpp` is
+a separate file that only handles day/night darkness.
