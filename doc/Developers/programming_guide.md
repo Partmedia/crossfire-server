@@ -3,7 +3,7 @@
 - @subpage git "Git Guide"
 
 I've redone this file to hopefully make it a little easier to read through
-and quickly get some idea what to do.  There are 3 sections -
+and quickly get some idea what to do.  There are the following sections -
 section 1 is current programming style/hints for developers to make
 things easier.  Section 2 is programming guide for new addition.
 Section 3 is notes for making patches.
@@ -228,53 +228,45 @@ Please do NOT use caps expect for typedefs, enums and defines.
 
 ## Contributing
 
-1) Please send patches on a bug fix or feature enhancement basis
-individually, and not make mega patches.  A diff that changes 10
-things is first more difficult for me to look over and understand as
-unrelated changes might be going on.  It is also harder for me to reject
-part of a patch (feature X is nice, but Y doesn't work).
+The source is kept in git on SourceForge:
+https://git.code.sf.net/p/crossfire/crossfire-server
 
-2) Please state in the message included with the patch what it fixes/changes.
-Too often, I get patches which is just a bunch of source code, and I have
-no idea if I want to incorporate it, or even if the bug is still there.
-Please also state what version of crossfire the diff is for.
+See the @ref git "Git Guide" for commit message format, ChangeLog
+updates, and minimum testing expectations.
 
-3) I will assume any patches mailed directly to me are to be included.
-If posting a patch on the mailing list (either source or ftp location),
-please explicity state whether or not you want that patch incorporated
-into the master source.  Many times, a patch may be made available on
-an expiremental basis which is not ready for widespread distribution.
+1) Keep each change to one bug fix or one feature. A commit (or patch)
+that changes 10 things is harder to review, and it is harder to accept
+part of it (feature X is nice, but Y doesn't work). Security fixes and
+gameplay/balance changes should always be separate.
 
-4) When making patches, please make context diffs.  Please also include
-the directory that the file is in (run the diff in the top level
-directory).  Please make 5 line context diffs - large line context diffs
-are fine if you think that may make it easier.
+2) Explain what the change fixes or adds, and why. Include the bug
+tracker number if there is one, and the branch or commit the change
+is based on.
 
- Example:
+3) Generate patches with git, so authorship and the log message are
+kept:
 
-	   'diff -c5 (oldfile) (newfile)'
+    git format-patch origin/master
 
-	You can also do diffs of entire directories.  Do do this, type:
+This writes one .patch file per commit, which can be attached to the
+patch tracker or applied by a developer with 'git am'.
 
-	    'diff -c5 -r (old_directory) (new_directory)'
+4) If a patch has a lot of whitespace or formatting changes, put them in
+a separate commit from the functional change so the real change is easy
+to review.
 
-	An example:
+5) Post patches to the Crossfire patch tracker on SourceForge:
+https://sourceforge.net/p/crossfire/patches/
 
-	    'diff -c5 -r crossfire-0.90.1 crossfire-0.90.2'
+Bugs go to the bug tracker: https://sourceforge.net/p/crossfire/bugs/
 
-5) Gnu diff will include files that did not exist before.  Other diff
-programs may not do this.
+6) If you are posting a patch for discussion only and not for inclusion,
+say so explicitly. Discussion of patches and larger changes can also be
+taken to the mailing list: crossfire@metalforge.org
 
-6) If your diff looks excessively long and you made a lot of formatting
-changes, you can add -w to the diff options to have it ignore whitespace.
-Note that this will then mean that those formatting changes will then be lost.
-
-7) There is no need to make a separate diff file for each file
-different (ie, treasure.diff, player.diff, etc).  Assuming you follow steps
-1-6, all the diffs can be contained in one file, and patch will deal with
-it just fine.
+7) Security issues (crashes, buffer overflows, file access outside the
+server's data directories) should be reported privately to the
+developers rather than in a public tracker until a fix is available.
 
 8) If you need to send a map, new archetypes, or other new files where
-a diff doesn't make since, a uuencoded tar file will work just fine.
-
-Mail all patches to crossfire-devel@lists.real-time.com
+a diff doesn't make sense, a uuencoded tar file will work just fine.

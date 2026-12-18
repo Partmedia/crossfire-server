@@ -49,7 +49,8 @@ Git Guidelines {#git}
 
 5. Style & Balance: Your changes may work, but do they fit in with the
    rest of the game.  This basically means following the files guides
-   that already existing, eg doc/programming_guide, doc/mapguide
+   that already existing, eg doc/Developers/programming_guide.md,
+   doc/Developers/mapguide.md
 
    There really is no arch guide, but take common sense.  Does the
    object fit in with the game (ie, a blaster rifle would not), is this
