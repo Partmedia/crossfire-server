@@ -98,7 +98,7 @@ uint64_t price_approx(const object *tmp, object *who) {
     } else {
         LOG(llevError, "Query_cost: item %s hasn't got a valid type\n", tmp->name);
     }
-    val += val * (sin(tmp->count) / sqrt(lev_identify * 3 + 1.0));
+    val += val * (sin((double)tmp->count) / sqrt(lev_identify * 3 + 1.0));
 
     return val;
 }
