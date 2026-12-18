@@ -4592,12 +4592,11 @@ void initPlugins(void) {
     struct dirent *currentfile;
     DIR *plugdir;
     size_t l;
-    char buf[sizeof(LIBDIR) + 9 + sizeof(dirent::d_name)];
+    const std::string plugdir_path = std::string(LIBDIR) + "/plugins/";
 
-    snprintf(buf, sizeof(buf), "%s/plugins/", LIBDIR);
-    LOG(llevDebug, "plugins: loading from %s\n", buf);
+    LOG(llevDebug, "plugins: loading from %s\n", plugdir_path.c_str());
 
-    plugdir = opendir(buf);
+    plugdir = opendir(plugdir_path.c_str());
     if (plugdir == NULL)
         return;
 
@@ -4622,9 +4621,9 @@ void initPlugins(void) {
                 }
             }
             if (ignore == 0) {
-                snprintf(buf, sizeof(buf), "%s/plugins/%s", LIBDIR, currentfile->d_name);
+                const std::string plugin_path = plugdir_path + currentfile->d_name;
                 LOG(llevInfo, "plugins: loading %s\n", currentfile->d_name);
-                plugins_init_plugin(buf);
+                plugins_init_plugin(plugin_path.c_str());
             }
         }
     }
