@@ -159,14 +159,13 @@ int main(void) {
     /*srunner_set_fork_status (sr, CK_NOFORK);*/
 
     settings.debug = llevError;
-    /* Not sure if there is a better place to put this file - basically,
+    /*
      * the account code usings the localdir to determine where to read/write
      * the accounts file from - we don't want to be altering the real version of
      * that file.
      */
-    settings.localdir = strdup_local("/tmp/");
+    init_test_localdir();
     cctk_setdatadir(SOURCE_ROOT "lib");
-    clean_test_account_data();
     init(0, NULL);
 
     srunner_set_xml(sr, LOGDIR "/unit/server/account_char.xml");
