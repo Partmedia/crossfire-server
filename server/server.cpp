@@ -479,6 +479,7 @@ static void enter_unique_map(object *op, object *exit_ob) {
                 *cp = 0;
 
             snprintf(apartment, sizeof(apartment), "%s/%s_%s", src, tmpc, clean_path(EXIT_PATH(exit_ob), path, sizeof(path)));
+            free(src);
 
             newmap = ready_map_name(apartment, MAP_PLAYER_UNIQUE);
             if (!newmap) {
