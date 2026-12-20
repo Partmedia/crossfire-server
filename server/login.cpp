@@ -532,7 +532,6 @@ void check_login(object *op, const char *password) {
     std::string party_name, party_password;
 
     strcpy(pl->maplevel, first_map_path);
-    party_password[0] = 0;
 
     /* Check if this matches a connected player, and if yes disconnect old / connect new. */
     for (pltmp = first_player; pltmp != NULL; pltmp = pltmp->next) {
