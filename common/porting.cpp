@@ -131,18 +131,20 @@ void remove_directory(const char *path) {
             if (de->d_name[0] == '.')
                 continue;
 
+            snprintf(buf, sizeof(buf), "%s/%s", path, de->d_name);
             /* Linux actually has a type field in the dirent structure,
              * but that is not portable - stat should be portable
              */
-            status = stat(de->d_name, &statbuf);
-            if ((status != -1) && (S_ISDIR(statbuf.st_mode))) {
-                snprintf(buf, sizeof(buf), "%s/%s", path, de->d_name);
+            status = stat(buf, &statbuf);
+            if (status == -1) {
+                perror("Failed to stat");
+            }
+            if (S_ISDIR(statbuf.st_mode)) {
                 remove_directory(buf);
                 continue;
             }
-            snprintf(buf, sizeof(buf), "%s/%s", path, de->d_name);
             if (unlink(buf)) {
-                LOG(llevError, "Unable to remove %s\n", path);
+                LOG(llevError, "Unable to remove %s: %s\n", buf, strerror(errno));
             }
         }
         closedir(dirp);
