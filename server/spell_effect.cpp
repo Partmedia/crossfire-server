@@ -3213,7 +3213,7 @@ int animate_weapon(object *op, object *caster, object *spell, int dir) {
         +weapon->magic
         +5*weapon->stats.Str;
     if (tmp->stats.dam < 0)
-        tmp->stats.dam = 127;
+        tmp->stats.dam = 0;
 
     /* attacktype */
     if (!tmp->attacktype)
