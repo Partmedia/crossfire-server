@@ -2,85 +2,30 @@
 
 This so far only concerns how to make archetypes, treasure and NPC's
 
-Sections:
+## Creating Archetypes and Bitmaps
 
-1. How to create new Archetypes and Bitmaps
-
-2  Things that are alive (monsters, npcs)
-	A. Attack Types (attacktytpe)
-	B. Immunity (immune) (protected) (vulnerable)
-	C. NPC Movement (attack_movement)
-	D. Picking up other items (pick_up)
-	E. Using other objects (will_apply)
-	F. Treasure lists (randomitems)
-	G. Usage of certain flags for monsters
-	H. Generators
-	I. NPC's and their life - behaviours
-	J. NPC's Speak out - messages
-
-3. Objects in general
-	A. Names (name, name_pl)
-	B. Types (type) & Subtypes (subtype)
-	C. Client Types (client_type)
-	D. Animations (anim - mina) (facings)
-	E. Material types (material)
-	F. Item Power (item_power)
-	G. Body Location
-	H. Meaning of certain attributes for certain items:
-	I. Lore
-	J. Movement types
-
-4. SPECIAL OBJECTS
-
-	A. MAPS
-	B. HOLY_ALTARS
-	C. DISEASES
-	D. CONVERTERS
-	E. BOWS & ARROWS -missile weapons
-	F. Creators -object creating objects
-	G. Player Movers
-	H. Directors
-	I. Magical Walls  -walls that cast spells
-	J. Containers
-	K. Mood Floors
-	L. Altars, Triggers, Detectors and other connected items
-	M. Signs
-  	N. POISONOUS BOOZ
-	O. Duplicators
-	P. Transports
-    Q. Dragon Focus
-    R. Races & Classes
-
-5. Flags & specifications for objects
-
-6. TREASURES
-
-7. Misc change description
-
-8. How to Add new values
-
-9. Programming notes
-
-*******************************************************************************
-1. HOW TO CREATE NEW ARCHETYPES AND BITMAPS:
-********************************************************************************
- 0) Determine if a new archetype is really needed.  Archetypes are only needed
+ 0. Determine if a new archetype is really needed.  Archetypes are only needed
     to add new images, or if the archetype simplifies creation of a very common
     item.  Don't make a new arch if all you really need to simply customize an
     existing archetype.
- 1) Figure out which directory/category the object will belong to.  This
+
+ 1. Figure out which directory/category the object will belong to.  This
     determines an appropriate location for it inside the 'arch' directory.  For
     objects with many animations or that are very large, a new subdirectory may
     be advisable.
- 2) Create a bitmap.  It must be divisible by 32 in both height and width.  The
+
+ 2. Create a bitmap.  It must be divisible by 32 in both height and width.  The
     file format should be .PNG 256 colour with transparency.
- 3) Create additional bitmaps if you want animation or directional facing.
- 4) Split the bitmaps up into 32x32 bitmaps and named according to the
+
+ 3. Create additional bitmaps if you want animation or directional facing.
+
+ 4. Split the bitmaps up into 32x32 bitmaps and named according to the
     naming.doc conventions in the arch tar package.  Note, this is not really
     necessary at current time - non-split images should work properly, but some
     older clients may have problems with it.  (the script "splitxbm" may be
     used and is included below).
- 5) Create an archetype entry.  The file should be called object.arc, where
+
+ 5. Create an archetype entry.  The file should be called object.arc, where
     object is whatever the new object is.  This is by far the most complicated
     step.  See "crossfire.doc" for an introduction on how to create archetypes.
     Look at other similar archetypes to see how they have been made.  If a
@@ -98,7 +43,7 @@ Sections:
 
     See the section later in this document about animations.
 
- 6) If the archetype is a creature or NPC, and if it has abilities such as
+ 6. If the archetype is a creature or NPC, and if it has abilities such as
     firebreathing or magical attacks, these abilities are put into the
     treasures file in the appropriate entry, and as invisible objects.  This is
     also how inventory like bows or swords is given.  Look at the other entries
@@ -107,9 +52,7 @@ Sections:
     archetype.  There is no requirement that each archetype have a unique
     treasure list.
 
-------------------------------------------------------------------------------
-What is an archetype and what is an object?
-
+### Archetypes vs. Objects
 Objects are directly derived from archetypes.  Everything the player
 sees in the game is an object.  The player never deals with archetypes.
 
@@ -132,22 +75,14 @@ It is valid to put items into an archetype, including a customized version. All
 objects created from the archetype will include the object(s) (including their
 own inventory).
 
-*******************************************************************************
-2. Things that are alive
-*******************************************************************************
-
+## Monsters & NPCs
 The name in parentheses after a flag description is the name as it should be
 used in the archetype file.  For example:  Attack type (attacktype)
 
-
-A. Attack Types (attacktype)
-===============
-
+### A. Attack Types (attacktype)
 See @ref Attacktypes
 
-B. Resistances
-===========
-
+### B. Resistances
 Creatures can have various resistances.  If a creature has a resistance
 value for a particular attacktype of 100, it is said to be immune
 to that attacktype.  The amount of resistance directly reduces
@@ -169,77 +104,14 @@ For attacktypes that don't deal physical damage but instead effect
 the creature in some way (drain, slow, paralyze, etc), the resistance
 in general reduces the effect (duration, amount drained, etc).
 
-C. NPC Movement (attack_movement)
-===============
+### C. NPC Movement (attack_movement)
+Set the variable attack_movement to one of the @ref MONSTER_MOVEMENT values.
 
-Set the variable attack_movement to one of the below (cut from define.h):
-/******************************************************************************/
-/* Monster Movements added by kholland@sunlab.cit.cornell.edu                 */
-/******************************************************************************/
-/* if your monsters start acting wierd, mail me                               */
-/******************************************************************************/
-/* the following definitions are for the attack_movement variable in monsters */
-/* if the attack_variable movement is left out of the monster archetype, or is*/
-/* set to zero                                                                */
-/* the standard mode of movement from previous versions of crossfire will be  */
-/* used. the upper four bits of movement data are not in effect when the monst*/
-/* er has an enemy. these should only be used for non aggressive monsters.     */
-/* to program a monsters movement add the attack movement numbers to the movem*/
-/* ment numbers example a monster that moves in a circle until attacked and   */
-/* then attacks from a distance:                                              */
-/*                                                      CIRCLE1 = 32          */
-/*                                              +       DISTATT = 1           */
-/*                                      -------------------                   */
-/*                      attack_movement = 33                                  */
-/******************************************************************************/
-#define DISTATT  1 /* move toward a player if far, but mantain some space,  */
-                   /* attack from a distance - good for missile users only  */
-#define RUNATT   2 /* run but attack if player catches up to object         */
-#define HITRUN   3 /* run to then hit player then run away cyclicly         */
-#define WAITATT  4 /* wait for player to approach then hit, move if hit     */
-#define RUSH     5 /* Rush toward player blindly, similar to dumb monster  */
-#define ALLRUN   6 /* always run never attack good for sim. of weak player  */
-#define DISTHIT  7 /* attack from a distance if hit as recommended by Frank */
-#define WAIT2    8 /* monster does not try to move towards player if far    */
-                   /* maintains comfortable distance                        */
-#define PETMOVE 16 /* if the upper four bits of attack_movement 	    */
-                   /* are set to this number, the monster follows a player  */
-                   /* until the owner calls it back or off                  */
-                   /* player followed denoted by 0b->owner                  */
-                   /* the monster will try to attack whatever the player is */
-                   /* attacking, and will continue to do so until the owner */
-                   /* calls off the monster - a key command will be         */
-                   /* inserted to do so                                     */
-#define CIRCLE1 32 /* if the upper four bits of attack_movement             */
-                   /* are set to this number, the monster will move in a    */
-                   /* circle until it is attacked, or the enemy field is    */
-                   /* set, this is good for non-aggressive monsters and NPC */
-#define CIRCLE2 48 /* same as above but a larger circle is used             */
-#define PACEH   64 /* The Monster will pace back and forth until attacked   */
-                   /* this is HORIZONTAL movement                           */
-#define PACEH2  80 /* the monster will pace as above but the length of the  */
-                   /* pace area is longer and the monster stops before      */
-                   /* changing directions                                   */
-                   /* this is HORIZONTAL movement                           */
-#define RANDO   96 /* the monster will go in a random direction until       */
-                   /* it is stopped by an obstacle, then it chooses another */
-                   /* direction.                                            */
-#define RANDO2 112 /* constantly move in a different random direction       */
-#define PACEV  128 /* The Monster will pace back and forth until attacked   */
-                   /* this is VERTICAL movement                             */
-#define PACEV2 144 /* the monster will pace as above but the length of the  */
-                   /* pace area is longer and the monster stops before      */
-                   /* changing directions                                   */
-                   /* this is VERTICAL movement                             */
-#define LO4     15 /* bitmasks for upper and lower 4 bits from 8 bit fields */
-#define HI4    240
-
-
-D.Picking up other items (pick_up)
-========================
+### D. Picking up other items (pick_up)
 
 Pick Up specifiers (defined with pick_up)
 
+```
 Nothing 				1
 Wealth		 			2
 Food					4
@@ -247,6 +119,7 @@ Weapon					8
 Armour					16
 All but those defined			32
 All					64
+```
 
 Note also that if can_use_armor, can_use_weapon, can_use_ring,
 can_use_range, can_cast_spell, can_use_bow are set, then the creature
@@ -257,18 +130,17 @@ not pick up anything regardless of can_xxx flags.
 This only applies to monsters.  The player pickup method is much different.
 
 
-E. Using other objects (will_apply)
-======================
+### E. Using other objects (will_apply)
 
+```
 specifiers    will apply this
    1    	Handles
    2		Treasure (chests)
    4         	Earthwall (tear down)
    8        	Door      (open) */
+```
 
-
-F. Treasure lists (randomitems)
-=================
+### F. Treasure lists (randomitems)
 
  This determines what treasurelist to use for generating the objects
 treasures.  For archetypes, the default is none, but for other objects
@@ -280,15 +152,10 @@ The format of treasurelists is detailed further down in this file.
 
 Treasure lists are also used to give spell and skill abilities to creatures.
 
-
-
-G. Monster Flag Usage
-=====================
+### G. Monster Flag Usage
 
 Damage (dam)
-======
-Damage determines the amount of damage the creature does.  The form this
-damage takes it determined by the attacktype the creature has.
+: Damage determines the amount of damage the creature does.  The form this damage takes it determined by the attacktype the creature has.
 
 When determining damage, a number between 1 and the damage value is
 rolled.  Thus, even if you have a +6 damage bonus from strength, magic
@@ -297,69 +164,45 @@ high magical monsters or very high strength monsters, a low damage roll can
 result some of the time.
 
 Speed (speed)
-=====
-Speed.  A speed of 1.0 means it acts every tick, a speed of 0.1
-means it acts every 10 ticks.
+: Speed.  A speed of 1.0 means it acts every tick, a speed of 0.1 means it acts every 10 ticks.
 
 level (level)
-=====
 
 Int (int)
-===
-gives monsters a modifying to find hidden/invisible creatures.
+: gives monsters a modifying to find hidden/invisible creatures.
 
 Pow (pow)
-===
-If the creature can cast spells, this is how many spell points
-are regenerated each move.
+: If the creature can cast spells, this is how many spell points are regenerated each move.
 
 Con (con)
-===
-Monsters regenerate this many hit points each move.  This is each
-time the monster has a move (some for Pow).  So two monsters with the
-same Con can regenerate at different rates if their speeds are different.
+: Monsters regenerate this many hit points each move.  This is each time the monster has a move (some for Pow).  So two monsters with the same Con can regenerate at different rates if their speeds are different.
 
 Wis (wis)
-===
-Determines how close a player needs to be before the creature wakes
-up.  This is done as a square, for reasons of speed.  Thus, if the wisdom is
-11, any player that moves within the 11x11 square of the monster will wake
-the monster up.  If the player has stealth, the size of this square is
-reduced in half plus 1.
+: Determines how close a player needs to be before the creature wakes up.  This is done as a square, for reasons of speed.  Thus, if the wisdom is 11, any player that moves within the 11x11 square of the monster will wake the monster up.  If the player has stealth, the size of this square is reduced in half plus 1.
 
 Spell points (sp)
-============
-Number of spell points monster starts with
+: Number of spell points monster starts with
 
 maxsp (maxsp)
-=====
-Maximum spellpoints for monsters
+: Maximum spellpoints for monsters
 
 flying (flying)
-======
-set flying to 1 if this can fly.
+: set flying to 1 if this can fly.
 
 See Invisible (see_invisible)
-=============
 
 See in the dark (can_see_in_dark)
-===============
 
 Spell reflection (reflect_spell)
-================
-Very powerful, use carefully
+: Very powerful, use carefully
 
 Pass through (can_pass_thru)
-============
 
 Kamikaze attacks (one_hit)
-================
-Creatures with this value set to 1 will dissipate when they attack (like
-ghosts).  They dissipate on the first hit, whether it does any damage or not.
+: Creatures with this value set to 1 will dissipate when they attack (like ghosts).  They dissipate on the first hit, whether it does any damage or not.
 
 Guarded inventory (no_steal)
-=================
-Set to 1 to stop anything being taken from the creature's inventory with
+: Set to 1 to stop anything being taken from the creature's inventory with
 the stealing skill.
 
 The server also sets this flag on its own: when a creature notices a steal
@@ -385,11 +228,9 @@ lying on the floor of a map does nothing.  Flesh items generated from a
 creature's treasurelist get the flag set automatically.
 
 Morale (run_away)
-======
 
 Use objects (can_use)
-===========
-What objects the creature can use.  Note that this has largely been
+: What objects the creature can use.  Note that this has largely been
 replaced with the body location information (see further down).
 The ones that should in general be used are can_use_shield, can_use_weapon,
 and can_use_bow.  the others are likely to be obsoleted.
@@ -406,8 +247,7 @@ can_use_weapon 1
 can_use_ring 1
 
 Resistances (resist_x)
-===========
-The amount of resistance the object has to certain attack types or
+: The amount of resistance the object has to certain attack types or
 environmental effects.  Use negative numbers to make objects more vulnerable to
 the effects.
 
@@ -415,8 +255,7 @@ e.g
 resist_fire 60
 resist_cold -30
 
-
-
+```
 ----------------------------
 SPECIAL NOTE (IMPORTANT!!!):
 -----------------------------
@@ -431,11 +270,9 @@ all the above fields will be reset to standard values.</Del>
 As of 2006-12-09, this shouldn't be the case anymore: server will detect
 modified archetypes, and store its values in a temporary archetype structure to
 be able to recompute everything.
+```
 
-
-H. Generators and Creature Spawning
-===================================
-
+### H. Generators and Creature Spawning
 Generators spawn monsters or other objects.  By default, generators are alive
 and visible and can be destroyed like any other monster.
 
@@ -523,10 +360,7 @@ unlikely that one would want spell casting creature to also be a
 generator.
 
 
-
-I. NPC's and their life:
-=======================
-
+### I. NPC's and their life
 An NPC can have any combination of the following programs (flags):
 
 FLAGS: (They are checked in the following order:)
@@ -551,14 +385,15 @@ Note that scared creatures will become unafraid at some point, so it
 is typically not useful to set this in maps or in archetypes.
 
 
-J. NPC's Speak out
-==================
-
+### Dialog
 The message structure in a monster may contain multiple of the following blocks:
+
+```
 @match <key>|<key>[...]
 [text]
 [@reply value message] (multiple possible)
 [@question value message] (multiple possible)
+```
 
 This identifies what the monster will say if talked to with a text that matches
 any keys.  They keys are processed as primitive regular expressions, so some
@@ -575,6 +410,7 @@ Also, 'value' can't contain spaces.
 
 An example of usage:
 
+```
 @match hello|hi
 Welcome, good friend!
 @match bye
@@ -589,9 +425,11 @@ Sssorry, me too.
 You're lucky!
 @match *
 What did you sssay?
+```
 
 a. Wildcard Character
 
+```
    ----------------------------------------------------------------------------
    BUG ALERT!!!  A key containing only '*' will match anything, but it is not
                  handled in the same way that regular expressions are normally
@@ -605,6 +443,7 @@ a. Wildcard Character
 
    http://sf.net/tracker/index.php?func=detail&aid=1778380&group_id=13833&atid=113833
    ----------------------------------------------------------------------------
+```
 
 If a message does not contain an '@match *', then the first key that contains
 an asterisk will be treated as though the key was '*'.  In the example below,
@@ -612,10 +451,12 @@ if the player says anything, the NPC will say 'Nice tune...' no matter what the
 player says, even if it does not end with 'bug'.  It will not be possible for
 the NPC to say 'Bah, humbug to you!'.
 
+```
 @match hum*
 Nice tune...
 @match *bug
 Bah, humbug to you!
+```
 
 Avoid using '*' except in the form '@match *'.  If the above conversation were
 amended to also contain a '@match *', neither the 'hum*' nor the '*bug' keys
@@ -638,10 +479,12 @@ word that contains 'no'.
 
 c. Case Insensitivity
 
+```
 Keys need not contain case variations even though old maps often did.  For
 example, '@match hello' works just as well as the more verbose versions like
 '@match Hello|hello' and '@match "[Hh]ello'.  The matches are done after both
 the match list and the player text are converted to lowercase.
+```
 
 d. Multiple Choice
 
@@ -666,15 +509,12 @@ would say "arf arf" guards would say "move along"...) - tm
 
 See also: http://wiki.cross-fire.org/dokuwiki/doku.php/cfpython:cfdialog
 
-******************************************************************************
-3. Objects in general
-******************************************************************************
+## Objects in general
 
 The name in parentheses after a flag description is the name as it should be
 used in the archetype file.  For example:  type field (type)
 
-A. Names (name, name_pl)
-========================
+### A. Names (name, name_pl)
 
 If no 'name' field is specified in the object, it will use the name from
 the 'Object' field.
@@ -693,11 +533,7 @@ sees it, the name may have the title appended to it, and may also
 have other per type specific information added in (spell contained
 within the spellbook for example).
 
-
-
-B. Types (type) & Subtypes (subtype)
-====================================
-
+### B. Types (type) & Subtypes (subtype)
 Specified in defines.h, the type field determines how an item operates/what it
 does.
 
@@ -738,15 +574,17 @@ The question may then be asked - when making a new arch, when is a new type
 needed as opposed to a new subtype?
 
 When to add a new type:
-1) If code to support applying the object is completely different than
+
+1. If code to support applying the object is completely different than
    what exists in apply.c (eg, not reusing existing functions), or
-2) If code to support movement of the type does not reuse existing
+2. If code to support movement of the type does not reuse existing
    functions (server/time.c)
 
 When to make a new subtype:
-1) New behavior is _close_ to that of an existing type, but is slightly
+
+1. New behavior is _close_ to that of an existing type, but is slightly
    different (eg, teleporters that don't work on players), or
-2) It is necessary to differentiate between objects of the same type.  Eg,
+2. It is necessary to differentiate between objects of the same type.  Eg,
    addition of a new skill adds a new subtype, not a new type.
 
 If your not sure, drop a mail to the crossfire developers list.
@@ -758,21 +596,19 @@ prefixed by what they are a subtype for.  Eg, SKILL_SMITHERY, SKILL_JEWELER,
 etc, and not just SMITHERY and JEWELER.  It is acceptable to abbreviate the
 prefix if it is very long.
 
-
-C. Client Types (client_type)
-==============================
+### C. Client Types (client_type)
 
 Client type information in public information communicated to the client.
 Client type differs from the type in several ways:
 
-1) It is more specific than the type information.
-2) The numbers used for client type are more logically grouped (all armor
+1. It is more specific than the type information.
+2. The numbers used for client type are more logically grouped (all armor
    related client_types are in the same range)
-3) client type info does not have a functional component in the server - it
+3. client type info does not have a functional component in the server - it
    only conveys information - the server does not determine what an object
    may or may not do based on this.  At current time, the server does not
    even look at the client_type for any information.
-4) The client_type can be used to hide the real type of an item.  Eg,
+4. The client_type can be used to hide the real type of an item.  Eg,
    items of client_type poison should never be sent - client_type should
    instead by booze so difficult for the client to know what the item
    really is.  similarly, special objects used in quests which appear
@@ -796,6 +632,7 @@ Note in most cases, the artifact type items are at the top of a group listing.
 This is done for artifact items that already have a different face/name,
 such that the player already knows they are special anyways.
 
+```
 client_type
 Client Type	Notes
 1-49		Specials - items that should be very noticable to the player.
@@ -960,17 +797,16 @@ Client Type	Notes
 25041		Slot machines
 25042		Trigger (27), levers (93)
 25091		Bed to reality (106)
+```
 
-D. Animations (anim - mina) (facings)
-=====================================
-
+### D. Animations (anim - mina) (facings)
 This section will briefly try to explain how all the animation values
 (anim_speed,last_anim, FLAG_IS_TURNING and FLAG_ANIMATE work together.)
-
 
 In the archetype specification, there is a anim/mina sequence which lists
 faces are used for animations.  An example for the big dragon follows:
 
+```
 anim
 dragon.171
 dragon.172
@@ -981,6 +817,7 @@ dragon.132
 dragon.133
 dragon.132
 mina
+```
 
  Anything that is animated must have such a sequence.
 
@@ -996,6 +833,7 @@ in the anim/mina sequence must be a multiple of num facings..
 
 here is an example of using animation and facings:
 
+```
 anim
 facings 2
 fred.131
@@ -1003,6 +841,7 @@ fred.132
 fred.171
 fred.172
 mina
+```
 
 The facings go clockwise (1 north (up), 3 east (right), 5 south (down),
 etc).
@@ -1024,34 +863,17 @@ is used, the object must still have a nonzero speed for it to work.
 In terms of frequency of animations, 1/anim_speed = object speed.
 Thus if an object has speed of 0.2, its anim_speed is effectively 5.
 
+### E. Material types (material)
 
-
-E. Material types (material)
-============================
-
-Material       bit
-
-Paper	    	1
-Iron	 	2
-Glass	  	4
-Leather	  	8
-Wood	    	16
-Organic	    	32
-Stone	    	64
-Cloth	  	128
-Adamantite 	256
-
-The objects material affects how saving throws against an object affect it.
-Thus, if paper is hit by fire, it tends to burn up, while iron does not.  You
-can look in common/living.c to see the exact values.  Note that if the material
-type is 0 (no material) or is Adamantite, the object can not be harmed in
-any way.
+The object's material affects how saving throws against an object affect it.
+Thus, if paper is hit by fire, it tends to burn up, while iron does not.
+Note that if the material type is 0 (no material) or is Adamantite, the object can not be harmed in any way.
+See @ref M_xxx "list of material types".
 
 An object can have multiple material types by adding these values together.
 
 
-F. Item Power (item_power)
-===========================
+### F. Item Power (item_power)
 
 item_power measures how powerful and item is.  This information is only
 relevant for items that are equipped - one time use items, monsters,
@@ -1074,6 +896,7 @@ prevent the low level character from equipping this items.
 For items automatically generated by the treasure code, the following
 formula is used:
 
+```
 # enchantments        power
     0        0
     1        0
@@ -1096,6 +919,7 @@ formula is used:
    18       40
    19       45
    20       50
+```
 
 An enchantment is:
 Each plus an item has.
@@ -1125,8 +949,7 @@ effects an item has may reduce the item power.  Eg, a
 
 FIXME - add settings explanation, ensure information is correct.
 
-G. Body Location
-==================
+### G. Body Location
 
 The body locations information determines where the item is equipped onto
 the character.  If the character does not have the slot available,
@@ -1145,6 +968,7 @@ Thus something that has body_neck -1 and body_head -1 means that both the
 head an neck must be available.
 
 Currently defined list of locations:
+```
 load/save name	 # for humans	What object types use it
 body_range		1	Rod, horn, wand
 body_arm		2	bows (2), weapon, shield
@@ -1159,6 +983,7 @@ body_foot		2	boots
 body_hand		2	gloves
 body_wrist		2	bracers
 body_waist		1	girdle
+```
 
 FIXME - Add information for legs.
 
@@ -1179,12 +1004,12 @@ Adding body locations:
 
 The steps for adding a body location is as follows:
 
-1) Update the table above for documentation purposes.
-2) Update the NUM_BODY_LOCATIONS in include/object.h.
-3) Update the body_locations structure in common/item.c.  Be sure to read
+1. Update the table above for documentation purposes.
+2. Update the NUM_BODY_LOCATIONS in include/object.h.
+3. Update the body_locations structure in common/item.c.  Be sure to read
    the comments above the structure.
-4) recompile
-5) create some items that use these new locations.
+4. recompile
+5. create some items that use these new locations.
 
 Note that most the code itself sees all this as abstract - it doesn't know
 what goes in what location, or even what each location is called.
@@ -1195,8 +1020,7 @@ skill stuff do a strcmp, but then we are defining the name - easier
 to just presume that the location won't change in the body_locations
 table - there is no reason that it should.
 
-H. Meaning of certain attributes for certain items:
-====================================================
+### H. Meaning of certain attributes for certain items:
 
 All objects have strength, intelligence, wisdom, dexterity, constitution,
 charisma, experience, and spell points.  However, how each is used
@@ -1234,38 +1058,27 @@ with leading and trailing :.
 Note that that this only applies to players - monsters can always apply everything.
 Also, Dungeon Masters are immune.
 
-
-I. Lore
-============================================================
-
+### I. Lore
 Lore is a free form text field similar to the msg bug.  Its syntax is
 
+```
 lore
 ..
 ..
 endlore
+```
 
 while msg's meaning is dependent on the object, lore is consistent - it
 should contain background information on the object, or other somewhat general
 details about the object.  It will be put into books, possibly used by npc's
 and other places where general knowledge should be presented.
 
-J. MOVEMENT TYPES
-============================================================
-
+### J. Movement
 The movement types (MOVE_..) is a bitmask that determines which method
 of locomotion the object is using, and is also used to determine what
-types of movement the space blocks.  From define.h:
+types of movement the space blocks. See @ref MOVE_xxx "a list of movement types".
 
-#define MOVE_WALK       0x1     /* Object walks */
-#define MOVE_FLY_LOW    0x2     /* Low flying object */
-#define MOVE_FLY_HIGH   0x4     /* High flying object */
-#define MOVE_FLYING	0x6	/* combo of fly_low and fly_high for easier checking */
-#define MOVE_SWIM       0x8     /* Swimming object */
-#define MOVE_BOAT	0x10	/* Boats/sailing */
-#define MOVE_ALL        0x1f    /* Mask of all movement types */
-
-MOVE_ALL may change in the future - it is mask for all movement types -
+@ref MOVE_ALL may change in the future - it is mask for all movement types -
 it sets move_block to MOVE_ALL, other places that check for all movement types
 may also use this value.
 
@@ -1282,22 +1095,24 @@ removed, eg, 'walk', 'fly_low', 'fly_high', etc.  Multiple types can be listed,
 separated by a space.  In addition, a - (minus) can precede the name, which
 means to negate that type.  These are all equivalent:
 
+```
 move_block 6
 move_block fly_low fly_high
 move_block flying			(special symbolic name)
 move_block all -swim -walk -boat
+```
 
 Note the order when using the -(negation) is important - the string is parsed
 left to right.  This is not equivalant to the above:
 
-move_block -swim -walk -boat all
+    move_block -swim -walk -boat all
 
 Because it will clear the swim, walk and boat flags, and then set the flags to
 all.
 
 Also, using only negation is not allowed - you can not do:
 
-move_block -walk
+    move_block -walk
 
 To indicate you want to remove only the walk blocking from the archetype -
 you must include a positive indicator.
@@ -1311,7 +1126,6 @@ Be aware that when the field is saved out, it may not be saved exactly as it
 was specified in the load file.  This is because the server converts the
 string to an int at load time, then converts it back to a string.
 
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 The fields in the object themselves:
 
 move_type: Bitmask of above values which determines what form of movement
@@ -1406,19 +1220,14 @@ parts.
     will be inserted in the map when the object dies. It should probably be a
     one-time animation (''is_used_up 1'').
 
-******************************************************************************
-4. SPECIAL OBJECTS
-******************************************************************************
+## Special Objects
 
-
-A. MAPS:
-========
+### A. Maps
 see doc/map-technical for this information.
 
-
-B. HOLY_ALTARS
-==============
+### B. Altars
 (re-done code by Mark Wedel)
+
 Holy altars are altars for the various religions.  Praying at a
 holy_altar will make you a follower of that god, and if you already follow
 that god, you may get some extra bonus.  Meaning of the fields
@@ -1430,14 +1239,13 @@ be re-consecrated, while other altars, like those in dungeons, could be.
 other_arch: The god that this altar belongs to.  This replaces the
 title field that used to be used.
 
-
-C. DISEASES
-===========
+### C. Diseases
 by Peter Mardahl
 
 The following describes some things about the archetype
 and implementation:
 
+```
 Stat            Property        Definition
 
 attacktype      Attack effects  Attacktype of the disease. usu. AT_GODPOWER.
@@ -1477,6 +1285,7 @@ Explanations:
 * means this # should be negative to cause adverse effect.
 + means that this effect is modulated in spells by ldur
 ^ means that this effect is modulated in spells by ldam
+```
 
 attacktype is the attacktype used by the disease to smite "dam" damage with.
 
@@ -1517,8 +1326,6 @@ last_eat  increases food usage if negative.
 last_grace  Reduction in the diseases' contagiousness everytime it infects someone
 	new.  This limits how many generations a disease can propagate.
 
-
-
 For SYMPTOMS:
 
 Stats            modify stats
@@ -1530,21 +1337,13 @@ last_sp          Lethargy
 msg              What to say
 speed            speed of movement, from DISEASE
 
-
-
-D. CONVERTERS:
-==============
+### D. Converters
 other_arch = which archetype to convert into
 slaying    = which archetype to convert from
 sp         = how many other_arch to create
 food       = how many items are needed to convert into <sp> other_arch
 
-
-
-E. BOWS & ARROWS:
-=================
-Missile weapons
-
+### E. Bows & Arrows
 Missile weapons (type BOW) can be used to shoot missiles (type ARROW). The most
 common weapons are bows and crossbows but other weapons are also easy to
 implement (e.g. a sling).  The following variables have the same meaning for
@@ -1569,11 +1368,9 @@ no_strength	player's strength or monster's level doesn't affect
 
 The other variables has their normal meanings.
 
-
-
-F. object creating objects
-==========================
+### F. Creators
 by peterm
+
 What a creator is, is an object which creates another object when it is
 triggered.  The daughter object can be anything.  (yet another way other
 than runes to create surprise monsters, though runes are better for that,
@@ -1593,9 +1390,7 @@ lifesave        if 1, it will create the object every time it's triggered,
 slaying		the name the created object will bear
 level           the level the created object will have
 
-
-G.Player Movers
-===============
+### G. Player Movers
 by peterm
 
 Player movers are objects which move objects above them.  These objects
@@ -1654,8 +1449,7 @@ though they look and act similar.  Directors only do spells/missiles,
 however, while player movers only do living creatures (depending on how it
 is set)
 
-H. Directors
-============
+### H. Directors
 Directors are objects that change the direcion of objects moving through the
 air such as spells and missiles. As in the noted in the section on player
 movers, they act similar, however in contrast they only affect spells,
@@ -1673,10 +1467,7 @@ race: only affect objects with a arch/name/race matching this.
 
 slaying: don't affect objects with a arch/name/race matching this.
 
-
-
-I. Magical Walls  --  walls that cast spells
-============================================
+### I. Magical Walls
 Magical walls are like other walls, except every now and then,
 they fire spells.
 
@@ -1730,9 +1521,7 @@ level           The level the spell will cast spells at.  Level 1
 connected	either rotate the wall or trigger it.  If triggering,
 		set speed to 0 for best results.
 
-
-J. Containers
-=============
+### J. Containers
 container <xxx>         :  the maximum weight the container can hold
 			  (stored internally in weight_limit)
 
@@ -1751,8 +1540,7 @@ face_closed             :  face name to use when the container is closed. Will
                            automatically be set if a custom face is defined, so
                            not required to set it manually.
 
-K. Mood Floors
-==============
+### K. Mood Floors
 ("Brian Thomas" <thomas@astro.psu.edu>)
 last_sp field is used to determine what will happen to the monster
 when the floor is activated:
@@ -1767,8 +1555,7 @@ when the floor is activated:
                                 is not enabled for continuous operation
 
 
-L. Altars, Triggers, Detectors and other connected items:
-=========================================================
+### L. Altars, Triggers, Detectors and other connected items:
 Note: This is not quite complete documentation, but is correct as far
 as it goes (0.92.1)
 
@@ -1799,8 +1586,7 @@ work.  Likewise, if the needed sacrifice was 2 swords, 1 normal sword and 1
 
 Quick summary of the different altars:
 
-TRIGGERS:
----------
+#### TRIGGERS:
 TRIGGERS are slightly different than normal buttons/pedestals/whatever in
 that they reset after a short amount of time.  Thus, they can be used to
 open a door for a short amount of time.  Triggers use stats.wc as
@@ -1830,8 +1616,7 @@ were considered different types for activation.  However, now they are all
 the same - a button can push a trigger, and vice versa.  And of course,
 triggers can activate other triggers, and the same for buttons.
 
-PEDESTALS:
-----------
+#### PEDESTALS:
 These are sort of combo buttons & altars.  If the pedestals race matches
 the slaying of an object on top (race of player matches any player), then
 push the connected objects.  By default, pedestals match players.  They
@@ -1839,8 +1624,7 @@ differ from buttons in that specific objects activate them (vs an amount of
 weight.)  They are different from altars in that the object that
 activates them does not disappear.
 
-Inventory checkers (64)
------------------------
+#### Inventory checkers (64)
 Inventory checkers passively check the players inventory to see if it
 contains some object.  Thus, you can make portals which you can't pass through
 if you contain certain objects.
@@ -1864,8 +1648,7 @@ use the move_block to all, and put it in the space you want to control (probably
 makes sense to put a fake door or other object there to make it a little more
 obvious what is going on.)
 
-DETECTOR:
----------
+#### DETECTOR:
 
 This object samples the square its in, and if it finds an object named in the
 slaying field, it will trigger other objects. Detectors are a lot like
@@ -1892,8 +1675,7 @@ hp	  non-zero if it is to search through an inventory of an object
           inventory, not recursively in all inventories
 
 
-MARKER:
--------
+#### MARKER:
 This object inserts a force into a player who stands on it.
 This force does nothing except contain a string in its slaying field
 which can be discovered by a detector.
@@ -1925,8 +1707,7 @@ Thus, when the spikes are activated, they push the boulder to the other
 space, that then activates whatever is desired.
 
 
-M. Signs:
-========
+### M. Signs
 msg: what to print when applied.
 food: how many times the sign can be read.
 last_eat: how many times the sign has been read (only used internally.)
@@ -1934,8 +1715,7 @@ last_eat: how many times the sign has been read (only used internally.)
 If food is zero, there is no limit on how many times the sign can be read.
 
 
-N. POISONOUS BOOZE:
-==================
+### N. Poisonous Booze
 stats.hp  Poison player or monster that applies this booze with stats.hp
           poison damage.
 
@@ -1943,8 +1723,7 @@ stats.hp must be greater 0 to do damage.  It used to be less than 0 for
 -stats.hp direct damage, but that has changed.  stats.hp <= 0 now means no
 damage at all, just loss of 25% food.
 
-O. Duplicators:
-===============
+### O. Duplicators
 Duplicators copy or remove objects.  Duplicators are triggered objects.
 
 connected: Connected value for the duplicator.
@@ -1959,20 +1738,20 @@ level: The number of copies to make (1 means no changes).  If set to 0
 
 Example:
 
+```
 arch duplicator
 level 2
 other_arch sword
 connected 5
 end
+```
 
 Where 5 is connected to a lever.  When the lever is pulled, if a sword object
 is on top, its number is doubled.  If there is anything else on top, it is
 unaffected.  If the lever it is connected to is not pulled, it is also
 unaffected.
 
-P. Transports:
-==============
-
+### P. Transports
 Transports are objects that help the player move.  These should not be confused
 with EXITS, which instaneously transport a player from one map to another.
 
@@ -2063,8 +1842,7 @@ damaged.
 As of this writing, transports are non living creatures, and thus can't
 be damaged.
 
-Q. Dragon Focus
-===============
+### Q. Dragon Focus
 
 The dragon focus is a special item that is used during character
 creation - it is used to set a dragon characters elemental focus.
@@ -2084,8 +1862,7 @@ Note: This logic could be changed with a little amount of work to
 work more generically for other races, allowing some degree of customization
 for the face.
 
-R. Races & Classes
-===================
+### R. Races & Classes
 
 Objects of type RACE and CLASS and objects used for initial character  creation.
 
@@ -2183,10 +1960,9 @@ chooses from amongst the pyromance, evoker, etc, sub classes.  If they
 select pyromancer, they get appropriate skill as well as appropriate
 spells for that subclass.
 
+## Flags & specifications for objects
 
-*******************************************************************************
-5. Flags & specifications: (usage: flag value)
-******************************************************************************
+```
 Note: the flags are case sensitive.
 G = generator. O = object.
 
@@ -2315,11 +2091,11 @@ can_pass_thru <1>       set if O can pass thru objects <above>
 pick_up <value>         Which items monster will pick up (see pickup (above))
 
 is_buildable <1>        set if items can be built on top of this O.
+```
 
-*******************************************************************************
-6. TREASURES (and Abilities)
-*******************************************************************************
+## Treasures & Abilities
 
+```
 The treasures are kept in LIBDIR/crossfire.trs.  Their format is:
 
 treasure <name>
@@ -2532,16 +2308,11 @@ If the follower doesn't already have it this item, gives it, similar
 to visible items.  Except, it ALWAYS gives it, upon conversion.
 And on conversion to another religion, it is ALWAYS removed.
 Signs and forces and skills may not be given/taken this way.
+```
 
-***************************************************************************************
-7. Misc change description:
-***************************************************************************************
- The following area describes various comments about various pieces of
-code.  In general, the information describes a basic idea of how things
-work.  The following may not really be necessary, but I figure that it is
-probably worth saving, and this seemed to be as good as place as any.
+## Lighting Code
+by Brian Thomas:
 
-LIGHTING CODE (by Brian Thomas):
                - fast calculation of lighting. For players los (line- of
 		sight)is calculated from a linked list of nearby lights.
 		For monsters, no los is calculated, rather a modified
@@ -2570,41 +2341,34 @@ LIGHTING CODE (by Brian Thomas):
 		namely "flint and steel" for lighting stuff on fire and
 		"torch" a source of light.
 
-
-
-***************************************************************************************
-8. How to add new values
-***************************************************************************************
+## How to add new values
 
  This section details how to add new fields/flags to an object structure.
 
-1) Send mail to the development list to make sure that a new element is really
+1. Send mail to the development list to make sure that a new element is really
    added.
 
 For flags:
 
-2) Update the FLAG_.. entries in include/define.h for your new flag.  Recycle unused
+2. Update the FLAG_.. entries in include/define.h for your new flag.  Recycle unused
    values if possible - there may be cases where you want to group the new flags together.
    If you are adding beyond the end of the existing values, update the NUM_FLAGS entry
 
-3) Decide the name of your flag as loaded/saved in objects.  The default syntax is
+3. Decide the name of your flag as loaded/saved in objects.  The default syntax is
    the name you assigned in step 2 above, minus the leading flag_ part.
 
-4) In the common/loader.l, update the load section (where the code is mostly ^value
+4. In the common/loader.l, update the load section (where the code is mostly ^value
    SET_OR_CLEAR(...)) add  your entries in.
 
-5) update the flag_names in common/loader.l.  The location of your names _must_ be
+5. update the flag_names in common/loader.l.  The location of your names _must_ be
    in the same array location as the FLAG_ value.
 
-6) Update other areas of the code that you presumably know about that will use these
+6. Update other areas of the code that you presumably know about that will use these
    flag values.
 
-7) As appropriate, update the arch files and rebuild.
+7. As appropriate, update the arch files and rebuild.
 
-
-*******************************************************************************
-9. PROGRAMMING NOTES
-********************************************************************************
+## Programming Notes
 
 This section provides some specific programming notes about objects.  If
 you don't actually work with the C code, there is no need to read this section.
