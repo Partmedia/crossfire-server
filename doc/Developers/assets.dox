@@ -3,6 +3,7 @@
 @page page_assets Assets
 
 - @subpage asset_guide "Asset-Making Guide"
+- @subpage page_map_guide "Mapping Guide"
 
 In Crossfire, assets include all the resources that make up the game, excluding @ref page_map "maps" and @ref page_region "regions", which for historical reasons, are maintained in a separate repository.
 Assets are stored in a directory called <code>arch</code>.

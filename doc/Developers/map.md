@@ -2,7 +2,7 @@
 
 Maps are where the player and monsters roam. They contain objects, and some pre-computed information for each map square.
 
-When making maps, please follow the @subpage page_map_guide "Mapping Guide".
+When making maps, please follow the @ref page_map_guide "Mapping Guide".
 
 - @subpage page_map_tech
 
