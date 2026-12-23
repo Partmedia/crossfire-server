@@ -58,15 +58,15 @@ measures social and leadership abilities.
 <p>
 
 Primary stats have a ``natural'' range between 0 and ~20. The actual upper
-limit on each primary stat is set by the chosen character class (see <a
+limit on each primary stat is set by the chosen character race (see <a
 href="#2.1.2">character classes</a>.) You can raise your primary stats by
-drinking potions up to your class natural limit.<p>
+drinking potions up to your racial natural limit.<p>
 
 There are plenty of items which give you bonuses to your stats even
-<em>beyond</em> your class limit - swords, armour and rings to name the most
+<em>beyond</em> your racial limit - swords, armour and rings to name the most
 important. You can also read scrolls or cast spells (incantations or
 prayers) to temporarily raise your stats.  The ultimate maximum value is 30,
-and the player class doesn't matter here.
+and the player race doesn't matter here.
 
 Some quantitative effects of the primary stats are summarized in the table
 below. The top row in the column header specifies a particular bonus (i.e.
@@ -185,9 +185,10 @@ character digestion. Healing wounds will speed up digestion too.
 Much like the older ``paper and pencil'' role-playing games
 <em>Crossfire</em> has adopted the idea of character ``class''.
 Each class is meant to be a template of a particular ``style'' of play;
-therefore each choice of class modifies both the starting
+therefore each choice of class modifies the starting values of the
+primary stats. Each character also has a race, which modifies the starting
 values and sets the natural upper limit on the primary stats.
-<em>Important note:</em> character class is chosen at the time a
+<em>Important note:</em> character race and class are chosen at the time a
 character is created and can't be changed later on.<p>
 
 <center>
@@ -196,16 +197,16 @@ character is created and can't be changed later on.<p>
 <tr><th>Type</th><th> </th><th>Str</th><th>Dex</th><th>Con</th><th>Int</th><th>Wis</th><th>Pow</th><th>Cha</th><th>Special</th></tr>
 <!--#include file="char.html"-->
 </table>
-Table 2.2 <em>Crossfire</em> character classes</em><p>
+Table 2.2 <em>Crossfire</em> character races</em><p>
 </center>
 
-The table shows the various available character classes with
+The table shows the various available character races with
 the natural stat limits for each.
 Under the ``special'' column several bits of information are included. ``<samp>Ac</samp>''
 indicates the base armour class
 for the character; ``damage''
 indicates the base <samp>Dam</samp> value.
-Some character classes have special attack abilities and certain vulnerabilities,
+Some character races have special attack abilities and certain vulnerabilities,
 protections from, and immunities to various attacktypes. Read section
 <a href="chap3.html#3.2.1">combat</a> for more information about what effect these can have.<p>
 
@@ -316,19 +317,23 @@ a stat. <p>
 When you roll your character, the stats displayed are the stats you
 will get as a human (which are unmodified).
 When satisfied, you can step through a number
-of classes, each with special bonuses in stats.<p>
+of races and classes, each with special bonuses in stats.<p>
 
 <a href="#table2.2">Table 2.2</a> shows how your basic stats will
-be changed by choosing a different class.
+be changed by choosing a different race.
 The difference between the natural stat limit and 20 indicates the
 bonus/penalty assigned to rolled primary stats. For example, a
-barbarian has a maximum strength which is 4 higher than 20-that
-means he will begin with an additional 4 points added to his
-strength roll. On the other hand, a barbarian can never get above 14
-in intelligence.  This means that your rolled character will have 6
-less in intelligence if you choose that class.  It also means that you
-can't be a barbarian if you roll less than 7 in intelligence; the
-poor barbarian would have had a stat below 1.<p>
+troll has a maximum strength which is 5 higher than 20-that
+means he will begin with an additional 5 points added to his
+strength roll. On the other hand, a troll can never get above 15
+in intelligence by natural means.  This means that your rolled
+character will have 5 less in intelligence if you choose that race.<p>
+
+Your class also adds a bonus/penalty to your starting stats, but it does
+not change the natural limits. For example, a barbarian starts with an
+additional 3 points of strength, but a human barbarian still has a natural
+strength limit of 20. No stat may end up below 1 after both your
+race and class are applied.<p>
 
 <h4><a name="2.2.1">Selecting a character</h4>
 
