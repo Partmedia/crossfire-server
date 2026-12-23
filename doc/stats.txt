@@ -75,117 +75,128 @@ Level  9:  125000
 Level 10:  250000
 
 
-Class / Profession Modifiers:
+Race and Class Modifiers:
 
-After a player rolls stats and he/she is happy with the character they
-must decide on what class or profession the character will be. The
-modifiers will affect the initial stat rolls.  Net refers to the all the
-bonus/penalties added up.
+A new character has both a race and a class.  The modifiers of both are
+added to the initial stats.  Net refers to all the bonus/penalties added up.
 
-------------------------------------------------------------------------------
-| Class/Prof   | Str | Dex | Con | Wis | Cha | Int | Pow | Net | Skills      |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Barbarian    |  4  |  1  |  4  | -1  | -2  | -6  |  0  |  0  | F,cl,wd     |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Cleric       |  0  | -1  | -1  |  2  |  1  | -2  |  1  |  0  | F,or        |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Dwarf        |  3  | -4  |  4  |  0  | -3  |  0  |  0  |  0  | F,sm        |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Elf          | -2  |  4  | -2  | -3  |  2  |  1  |  1  | +1  | F,M,bo,wd   |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Fireborn     | -7  |  4  | -3  |  3  | -4  |  2  |  0  | -5  |B,mi,sc,pr,ft|
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Human        |  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  | F,ra        |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Mage         |  0  |  1  | -1  |  0  | -3  |  1  |  2  |  0  | F,C         |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Monk         |  2  |  2  |  1  |  0  | -3  | -1  | -1  |  0  |B,mi,me,ka,se|
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Ninja        |  2  |  2  |  0  | -1  | -1  | -2  |  0  |  0  | F,ju,hi     |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Priest       | -3  | -2  | -2  |  3  |  2  |  0  |  2  |  0  | C           |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Quetzalcoatl |  4  | -4  |  4  | -10 |  0  | -10 | +7  | -9  |B,mi,cw,sc,mw|
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Swashbuckler |  1  |  3  |  1  | -2  |  1  | -4  |  0  |  0  | F,st,si     |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Thief        |  0  |  4  | -2  |  0  | -3  |  1  |  0  |  0  | F,st        |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Viking       |  1  |  1  |  2  | -1  | -1  | -2  |  0  |  0  | F,ba        |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Warrior      |  3  | -1  |  2  |  0  | -1  | -3  |  0  |  0  | F,or        |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Wizard       | -3  |  0  | -3  |  0  |  0  |  3  |  3  |  0  | C           |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Wraith       | -4  |  4  | -4  | -3  | -10 |  2  | 3   | -12 | C           |
-+--------------+-----+-----+-----+-----+-----+-----+-----+-----+-------------+
-| Class/Prof   | Str | Dex | Con | Wis | Cha | Int | Pow | Net | Skills      |
-------------------------------------------------------------------------------
+The natural maximum of each stat is 20 plus the race modifier.  The class
+modifier changes the starting value only, not the maximum.
 
-Enclosed are codes used for the skills above.  The ones in basic, casting,
+---------------------------------------------------------------------------
+| Race         |Str |Dex |Con |Wis |Cha |Int |Pow |Net | Skills           |
++--------------+----+----+----+----+----+----+----+----+------------------+
+| Dragon       | +5 |  0 | +6 | -8 |  0 | -3 | +5 | +5 | cw,le,py,wd      |
+| Dwarf        | +3 | -2 | +4 | -1 | -1 | -2 | -2 | -1 | sm               |
+| Elf          | -2 | +3 | -2 | -3 | +4 | +2 | +2 | +4 | bo,mi,wd         |
+| Fenx         |  0 | +4 |  0 | -2 | +2 | +2 | -4 | +2 | ju,mi,si,wd      |
+| Fireborn     | -5 | +4 |  0 | +2 | -2 | +2 | +7 | +8 | ft,le,pr,py      |
+| Gnome        | -1 | -3 | -2 | +3 |  0 |  0 | +3 |  0 | pr               |
+| Half Orc     | +2 | +1 | +2 | -2 | -3 | -2 | -1 | -3 | st               |
+| Halfling     | -4 | +3 | +4 | -3 |  0 |  0 |  0 |  0 | hi,st            |
+| Human        |  0 |  0 |  0 |  0 |  0 |  0 |  0 |  0 | ra               |
+| Northman     | +1 | +1 | +2 | -1 | -1 | -2 | -1 | -1 | -                |
+| Quetzalcoatl | +6 | +3 | +6 | -8 |  0 | -8 | +6 | +5 | cw,le,py         |
+| Serpentfolk  | +2 | +2 | +4 | -2 | -4 | -2 |  0 |  0 | cw,ju            |
+| Troll        | +5 | -1 | +5 | -2 | -4 | -5 | -2 | -4 | -                |
+| Wraith       | -3 | +4 | -3 | -3 | -4 | +2 | +3 | -4 | wf               |
+---------------------------------------------------------------------------
+
+---------------------------------------------------------------------------
+| Class        |Str |Dex |Con |Wis |Cha |Int |Pow |Net | Skills           |
++--------------+----+----+----+----+----+----+----+----+------------------+
+| Alchemist    | -3 |  0 | -1 |  0 |  0 | +3 | +1 |  0 | B,1h,al,ta       |
+| Barbarian    | +3 | +2 | +3 | -1 | -2 | -6 | -1 | -2 | 1h,2h,mi,cl,wd * |
+| Devotee      | -2 |  0 | -2 | +2 | +1 |  0 | +2 | +1 | B,1h,ev,pr       |
+| Evoker       | -2 |  0 | -1 |  0 |  0 |  0 | +3 |  0 | B,1h             |
+| Monk         | +2 | +2 | +1 | +1 |  0 | -1 |  0 | +5 | B,cu,ka,me,pr,se |
+| Ninja        | +1 | +2 | +1 | -2 | -1 |  0 | -2 | -1 | F,hi,ju,ka       |
+| Paladin      |  0 | -1 |  0 | +2 | +1 | -2 | +1 | +1 | F,or             |
+| Priest       | -2 | -2 | -1 | +3 | +2 |  0 | +2 | +2 | B,1h,2h,cu,pr    |
+| Ranger       | +1 | +2 | -1 |  0 | -1 | +2 | -4 | -1 | B,1h,hi,mi,wd    |
+| Sorcerer     | -3 | +2 | -3 | -2 |  0 | +3 | +3 |  0 | B,se,so,ta       |
+| Summoner     | -1 |  0 | -1 |  0 |  0 | +1 | +1 |  0 | B,1h,pr          |
+| Swashbuckler | +1 | +2 | +1 | -2 | +1 | -1 | -1 | +1 | F,si,st          |
+| Thief        |  0 | +3 | -2 | -1 | -3 | +1 | -1 | -3 | F,ba,st          |
+| Warlock      | +1 | -1 | +1 | -2 |  0 |  0 | +1 |  0 | F                |
+| Warrior      | +2 | +1 | +1 | -1 |  0 | -2 | -1 |  0 | F                |
+| Wizard       | -3 |  0 | -3 |  0 |  0 | +3 | +3 |  0 | B,1h,pr,so       |
+---------------------------------------------------------------------------
+
+* Barbarians also start with the basic skills, except use magic item and
+  literacy.
+
+Enclosed are codes used for the skills above.  The ones in basic
 and fighting should all be pretty self explanatory.  For the other skills,
 a brief description is given, for a more detailed description, look at the
 skills.doc file.
 
 Skill codes:
 
-B=basic skills (find traps, remove traps, use magic items)
-C=casting skills (melee weapon, spellcasting, praying, find traps, remove
-	traps, use magic items)
-F=fighter skills (melee weapon, missile weapon, find traps, remove traps,
-	use magic items)
+B=basic skills (throwing, find traps, remove traps, use magic items,
+	literacy, punching)
+F=fighter skills (one handed weapons, two handed weapons, missile weapons,
+	and the basic skills)
 
+1h=one handed weapons.  Can use one handed weapons.
+2h=two handed weapons.  Can use two handed weapons.
+al=alchemy.  Can make potions and identify them.
 ba=bargaining.  Increases charisma for buying/selling items.
 bo=bowyer.  Identify missile weapons and missiles.
 cl=climbing.  Better movement through mountains?
+cu=sense curse.  Can detect cursed items.
 cw=clawing.  Allows for bare handed attack.
+ev=evocation.  Can cast evocation spells.
 ft=flame touch.  Unarmed fire attack.
 hi=hide.  Allows partial invisiblity.
 ju=jumping.  Can jump over spaces.
 ka=karate.  Unamred combat.
+le=levitation.  Can levitate at will.
 me=meditation.  Regain hp/mana at faster rate.
-mw=melee weapon.  Can use hand held weapons.
 mi=missile weapon.  Can use missile weapons.
 or=oratory.  May recruite followers.
 pr=praying.  Can cast cleric spells.
+py=pyromancy.  Can cast pyromancy spells.
 ra=random skill
-sc=spell casting.  Can cast wizard spells.
 se=sense magic.  Can detect magic items.
 si=singing.  May pacifiy hostile monsters.
 sm=smithery.  Identify arms and armor.
+so=sorcery.  Can cast sorcery spells.
 st=stealing.  Can take items from monsters inventory.
+ta=thaumaturgy.  Make and identify wands, rods and horns.
 wd=woodsman.  Move faster through wooded terrain.
+wf=wraith feed.  Attack that heals the wraith.
 
-Descriptions on classes:
+Descriptions on races:
 
 race            attacktype      restrictions    immunities      prot./vuln.
 fireborn        fire,phys       no armour,      fire            vuln:ghosthit
-                                no weapons      poison          drain,cold
+                                no weapons      poison          cold
 
 Fireborns are supposed to be fire spirits.  They're closely in tune with
 magic and are powerful and learn magic easily.  Being fire spirits, they
 are immune to fire and poison, and vulnerable to cold.  They are vulnerable
-to ghosthit and drain because being mostly non-physical, anything which
-strikes directly at the spirit hits them harder....
+to ghosthit because being mostly non-physical, anything which strikes
+directly at the spirit hits them harder....
 
 race            attacktype      restrictions    immunities      prot./vuln.
-Quetzalcoatl    physical        no armour       fire            vuln:paral
-                                                                poison,cold
+Quetzalcoatl    physical        no armour       fire            vuln:cold
 
-  Quetzalcoatl's are now born knowing the spell of burning hands, but
-because of their negative wisdom bonus, they have a very hard time learning
-new spells.  Their maximum natural wisdom is 13.  With the high intelligence
-bonus, they will typically have many spellpoints.  They can be very
+  Quetzalcoatl's are now born knowing the spells of burning hands and medium
+fireball, but because of their negative intelligence and wisdom bonuses,
+they have a very hard time learning new spells.  Their maximum natural
+intelligence and wisdom are both 12.  With the high power bonus, they will
+typically have many spellpoints.  They can be very
 devastating at low level due to their low natural ac and can make mincemeat
 out of low-level monsters.  However, at midlevel, they really begin to have
 problems because they cannot use armour.
 
 
 race		attacktype	restrictions	immunities	prot./vuln.
-Wraith		cold,phys	none		ghostgit,drain	prot:col,phys
-								vuln: fire
+Wraith		cold,phys	none		ghosthit,drain	prot:cold
+						poison		vuln:fire
 ------------------------------------------------------------------------------
 
-When choosing the class, that stats will be adjusted by the bonuses in
-the above table.  You will not be able to choose a class if the modifications
-drop a stat below 1.  1 is the mininum value for all stats.
+When choosing the race and class, the stats will be adjusted by the bonuses
+in the above tables.  You will not be able to choose a combination if the
+modifications drop a stat below 1.  1 is the mininum value for all stats.
