@@ -248,13 +248,13 @@ Finally, here are some notes concerning a couple of the more ``exotic'' classes:
 
 <strong>Fireborn</strong><br>
 <em>Attacks:</em> fire, physical<br>
-<em>Protections:</em> immune: fire, poison; vulnerable: ghosthit, drain, cold<br>
+<em>Protections:</em> immune: fire, poison; vulnerable: ghosthit, cold<br>
 <em>Special:</em> fly, no armour, no weapons. <samp>Ac</samp> 0<br>
 Fireborns are fire spirits. They're closely in tune with
 magic and learn all types of magic easily.
 Being fire spirits, they are
 immune to fire and poison, and vulnerable to cold. They are vulnerable to
-ghosthit and drain because being mostly non-physical, anything which strikes
+ghosthit because being mostly non-physical, anything which strikes
 directly at the spirit hits them harder.<p>
 
 <strong>Monk</strong><br> <em>Attacks:</em> physical<br>
