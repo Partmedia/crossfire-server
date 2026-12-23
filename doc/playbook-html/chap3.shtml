@@ -227,7 +227,7 @@ such as missile weapons and spells. <p>
 Every time you make an attack, your attack is classified with one or more
 ``attacktypes''. For example, an attack made with a ordinary sword
 results in the attack being made with the attacktype of ``physical''.
-For another example, if a Mage attacks with a fireball spell the
+For another example, if a spellcaster attacks with a fireball spell the
 attack is made with the ``magic'' and ``fire'' attacktypes. In
 similar fashion, a defender may be protected, vulnerable, or immune
 to any attacktype. <p>
