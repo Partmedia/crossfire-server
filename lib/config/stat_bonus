@@ -90,41 +90,25 @@ wis_pow_grace_bonus
     7.5, 10, 12.5, 17.5, 25
 }
 
-# There are lots of factors into shop pricing, cha
-# being one of them.  Old system was a float,
-# and the relevant formula was (bonus-1)/(bonus+1)
-# Values below are converted with that formula
-# and muliplied by 100 to make them integers.
-# Note that due to rounding, some minor adjustments
-# over the literal translated values have been made
-# to make the changes smoother.
+# This table is not currently used by the server.  It is still loaded, and
+# the server reports an error if it is missing, so it needs to stay in
+# this file.  Changing these values has no effect on shop prices.
 #
-# If one really wants to know shop prices:
-# adjustment is .4 + .5*((bonus below)/100)
+# The effect of cha on prices is calculated by shop_cha_modifier() in
+# server/shop.cpp:
 #
-# Cost to buy is 1*(1+adjustment), cost to sell is (1-adjusment)
-# Thus, if the value below is 20, character pays 50% above
-# and gets 50% of value (.4 + .5*(20/100) = .5
+#   modifier = tanh((cha + 15) / 20)
 #
-# That .4 mentioned above could get all the way down to .1
-# with maximum bargaining skill.
+# Some sample values, rounded: cha 1 = .66, cha 10 = .85, cha 20 = .94,
+# cha 30 = .98
 #
-# Best way to think of it: Bonus below are percentage discount/
-# premium for buying/selling on the charisma side of things.
-# If there was no bargaining in the game and only cha was used,
-# the values below would be the total percent values, eg, a value
-# of 50 means if you bought an item of value 100, you would pay
-# 150, and get 50 if sold.
+# This is multiplied by the greed of the shop and by how much the
+# shopkeeper likes the race of the player to get an efficiency E, which
+# is greater than 0 and at most 1.  Before other adjustments, the
+# character pays price / E when buying, and gets price * E when selling.
 #
-# Note: These values should probably really be re-done -
-# I believe the formula that original values were based on changed
-# at some point - it is also interesting to note that this is
-# probably one of the few attributes where the effective
-# bonus one gets at higher levels is lower (eg, difference
-# in price for 26 to 20 is not as big a savings as 41 to 33).
-# With revised shop code, max bonus should probably be much closer
-# to zero (still would be 10% price difference even with max
-# bargaining)
+# The bargaining skill is separate from cha.  It gives a random price
+# improvement, up to 10% at maximum skill level.
 
 cha_shop_bonus
 {
