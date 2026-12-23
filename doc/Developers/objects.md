@@ -509,6 +509,13 @@ would say "arf arf" guards would say "move along"...) - tm
 
 See also: http://wiki.cross-fire.org/dokuwiki/doku.php/cfpython:cfdialog
 
+## Player Races and Classes
+
+At player creation, either in the Hall of Selection or in the New Character window, players chose from a list of player-playable races and classes.
+
+By convention, player races are stored in separate archetype files in *arch/player/race/* and named *foo_player*; however, any archetype with type @ref PLAYER is recognized as a playable race (see @ref build_race_list_reply).
+Likewise, archetypes with type @ref CLASS are recognized as starting classes.
+
 ## Objects in general
 
 The name in parentheses after a flag description is the name as it should be
