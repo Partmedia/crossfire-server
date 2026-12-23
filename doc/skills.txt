@@ -11,7 +11,7 @@
 	a. new player commands
 	b. learning a new skill
 	c. about experience and skills
-	d. starting skills by player profession
+	d. starting skills by player race and class
 
    2. Appendices
         a. skills descriptions
@@ -141,38 +141,70 @@
 	The default array of stats for associated skills is in Appendix B.
 
 
-	d. starting skills by player profession
+	d. starting skills by player race and class
 
 
-	All players start with the skills "melee weapons", "find traps",
-	"use magic item" and "disarm traps". Under the current release of the
-	skills system, further skills are parceled out as follows:
+	A new character has both a race and a class, and gets the starting
+	skills of both.
 
-	Player profession	Additional skills
-	-----------------	-----------------
+	All classes start with these basic skills (see the note for Barbarian):
+	"throwing", "find traps", "disarm traps", "use magic item", "literacy"
+	and "punching". Further skills are parceled out as follows. A skill
+	tool in parentheses means that the skill comes from that tool:
 
-	Barbarian		Missile Weapons, Woodsman, Mountaineer
-	Cleric			Missile Weapons, Praying (holy symbol),
-				 Oratory
-	Dwarf			Missile Weapons, Smithery
-	Elf			Missile Weapons, Spellcasting (talisman),
-				 Bowyer, Woodsman
-	Fireborn		Missile Weapons, Spellcasting, Praying,
-				 Flame touch
-	Human 			Missile Weapons, 2 Random skills
-	Mage			Missile Weapons, Spellcasting
-	Monk			Missile Weapons, Meditation, Karate,
-				 Sense Magic
-	Ninja			Missile Weapons, Jumping, Hiding
-	Priest			Praying, Spellcasting (talisman)
-	Quetzalcoatl		Missile Weapons, Spellcasting, Clawing
-	Swashbuckler		Missile Weapons, Stealing, Singing
-	Thief			Missile Weapons, Stealing,
-				 Lockpicking (lockpicks)
-	Viking			Missile Weapons, Bargaining
-	Warrior			Missile Weapons, Punching, Oratory
-	Wizard			Spellcasting, Praying (holy symbol)
-	Wraith			Spellcasting, Praying (holy symbol)
+	Player race		Additional skills
+	-----------		-----------------
+
+	Dragon			Clawing, Levitation, Pyromancy, Woodsman
+	Dwarf			Smithery
+	Elf			Bowyer, Missile weapons, Woodsman
+	Fenx			Jumping, Missile weapons, Singing, Woodsman
+	Fireborn		Flame touch, Levitation, Praying, Pyromancy
+	Gnome			Praying
+	Half Orc		Stealing
+	Halfling		Hiding, Stealing
+	Human			One random skill scroll or stylus
+	Northman		None
+	Quetzalcoatl		Clawing, Levitation, Pyromancy
+	Serpentfolk		Clawing, Jumping
+	Troll			None
+	Wraith			Wraith feed
+
+	Player class		Additional skills
+	------------		-----------------
+
+	Alchemist		Alchemy, One handed weapons, Thaumaturgy,
+				 Mining (pickaxe), Summoning (talisman)
+	Barbarian *		Climbing, Missile weapons, One handed weapons,
+				 Two handed weapons, Woodsman
+	Devotee			Evocation, One handed weapons, Praying
+	Evoker			One handed weapons, Evocation (talisman)
+	Monk			Karate, Meditation, Praying, Sense curse,
+				 Sense magic
+	Ninja			Hiding, Jumping, Karate, Missile weapons,
+				 One handed weapons, Two handed weapons
+	Paladin			Missile weapons, One handed weapons, Oratory,
+				 Two handed weapons, Praying (holy symbol)
+	Priest			One handed weapons, Praying, Sense curse,
+				 Two handed weapons
+	Ranger			Hiding, Missile weapons, One handed weapons,
+				 Woodsman
+	Sorcerer		Sense magic, Sorcery, Thaumaturgy
+	Summoner		One handed weapons, Praying,
+				 Summoning (talisman)
+	Swashbuckler		Missile weapons, One handed weapons, Singing,
+				 Stealing, Two handed weapons
+	Thief			Bargaining, Missile weapons,
+				 One handed weapons, Stealing,
+				 Two handed weapons, Lockpicking (lockpicks)
+	Warlock			Missile weapons, One handed weapons,
+				 Two handed weapons, Evocation (talisman)
+	Warrior			Missile weapons, One handed weapons,
+				 Two handed weapons
+	Wizard			One handed weapons, Praying, Sorcery
+
+	* Barbarians start with the basic skills, except "use magic item" and
+	  "literacy".
 
 
    2.APPENDICES
