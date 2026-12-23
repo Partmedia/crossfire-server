@@ -284,13 +284,13 @@ problems because they cannot use armour.<p>
 
 <strong>Wraith</strong><br>
 <em>Attacks:</em> cold, physical<br>
-<em>Protections:</em> immune: drain, ghosthit; protected: physical, cold; vulnerable: fire<br>
+<em>Protections:</em> immune: drain, ghosthit, poison; protected: cold; vulnerable: fire<br>
 <em>Special:</em> <samp>Ac</samp> 6<br>
 
 The Wraith is a creature of the undead. These characters represent
 revenging spirits come back to life to work their unholy will on the living.
 Their undead nature makes them immune to life-damaging forces and their
-etherealness protects them from physical harm. Like all undead, they succumb
+etherealness makes them harder to hit. Like all undead, they succumb
 to fire readily. <p>
 
 <h2>Generating a character</h2>
