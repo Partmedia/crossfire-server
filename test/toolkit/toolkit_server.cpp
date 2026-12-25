@@ -12,7 +12,7 @@ static bool localdir_set = false;
 
 void init_test_localdir() {
     char buf[MAX_BUF];
-    snprintf(buf, sizeof(buf), "/tmp/cftest.XXXXX");
+    snprintf(buf, sizeof(buf), "/tmp/cftest.XXXXXX");
     if (mkdtemp(buf) == NULL) {
         perror("Failed to create temporary directory");
         abort();
