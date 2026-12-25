@@ -11,7 +11,9 @@ jobs:
     steps:
     - uses: actions/checkout@v6
     - name: install deps
-      run: sudo apt install check libcurl4 libcurl4-openssl-dev libgd-dev libgd-tools
+      run: |
+        sudo apt update
+        sudo apt install check libcurl4 libcurl4-openssl-dev libgd-dev libgd-tools
     - name: autoconf
       run: autoreconf -i
     - name: configure
@@ -40,6 +42,7 @@ jobs:
             flex
             mingw-w64-x86_64-curl
             mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-python
           pacboy: >-
             cmake:p
             ninja:p
